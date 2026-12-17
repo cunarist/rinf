@@ -56,7 +56,6 @@ jobs:
         with:
           path: |
             ~/.cargo/registry
-            target
             ~/.pub-cache
           key: >
             ${{ matrix.runner }}-${{ matrix.target }}
@@ -74,6 +73,9 @@ jobs:
         uses: dtolnay/rust-toolchain@1.91
         with:
           components: rustfmt
+
+      - name: Cache Rust build output
+        uses: kunobi-ninja/kache-action@v1
 
       - name: Setup Ninja and GTK3 toolchain (Only Linux target)
         if: matrix.target == 'linux'
